@@ -1,0 +1,46 @@
+{
+  "name": "meteor-speedrun-ai-template",
+  "private": true,
+  "scripts": {
+    "start": "meteor run",
+    "test": "npm run test:type && npm run test:lint && npm run test:code",
+    "test:type": "tsc --noEmit",
+    "test:lint": "biome lint .",
+    "test:code": "meteor test --once --port 3100 --driver-package meteortesting:mocha",
+    "test:watch": "TEST_WATCH=1 meteor test --full-app --driver-package meteortesting:mocha",
+    "visualize": "meteor --production --extra-packages bundle-visualizer",
+    "format": "biome format --write .",
+    "check": "biome check --write ."
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.23.5",
+    "@swc/helpers": "^0.5.17",
+    "bootstrap": "^5.3.8",
+    "meteor-node-stubs": "^1.2.12",
+    "react": "^18.2.0",
+    "react-bootstrap": "^2.10.10",
+    "react-dom": "^18.2.0",
+    "react-helmet-async": "^2.0.5",
+    "react-router": "^6.30.2",
+    "react-router-bootstrap": "^0.26.3",
+    "react-router-dom": "^6.30.2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.8",
+    "@types/meteor": "^2.9.10",
+    "@types/mocha": "^8.2.3",
+    "@types/node": "^22.10.6",
+    "@types/react": "^18.2.5",
+    "@types/react-dom": "^18.2.4",
+    "@types/react-router-bootstrap": "^0.26.8",
+    "node-html-parser": "^7.0.1",
+    "typescript": "^5.4.5"
+  },
+  "meteor": {
+    "mainModule": {
+      "client": "client/main.tsx",
+      "server": "server/main.ts"
+    },
+    "modern": true
+  }
+}
