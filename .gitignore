@@ -1,2 +1,5 @@
 node_modules/
 tsconfig.tsbuildinfo
+
+# Deployment secrets (keep .env.deploy.example in git)
+.env.deploy

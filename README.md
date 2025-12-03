@@ -62,6 +62,25 @@ Tests are colocated with components (`*.test.tsx`). Three-stage pipeline:
 - **Molecules own their interfaces** — no importing from `api/`
 - **Bootstrap for atoms** — no custom button/input components
 
+## Deployment
+
+### MVP: One-Command VPS Deploy
+
+Ship to any Ubuntu server (DigitalOcean, etc.) without build pipelines:
+
+```bash
+cp .env.deploy.example .env.deploy   # Add your server credentials
+./scripts/deploy-mvp.sh              # Deploy
+```
+
+Handles Meteor installation, firewall, systemd service, and daily backups automatically. For CI/CD, set `DEPLOY_*` variables as GitHub repository secrets.
+
+Trade-off: Runs `meteor` directly on server — higher memory, slower cold starts than bundled builds. Fine for MVPs and validation.
+
+### Production: Galaxy
+
+When traffic gets real, move to [Meteor Galaxy](https://www.meteor.com/cloud) — automatic scaling, monitoring, managed infrastructure, proper builds.
+
 ## Author
 
 [@Anonyfox](https://github.com/Anonyfox) — [Atmosphere](https://atmospherejs.com/anonyfox)
