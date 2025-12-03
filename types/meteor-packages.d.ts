@@ -53,6 +53,14 @@ declare module "meteor/service-configuration" {
   }
 }
 
+// Express Sitemap XML (no official types)
+declare module "express-sitemap-xml" {
+  export function buildSitemaps(
+    urls: string[],
+    baseUrl: string,
+  ): Promise<Record<string, string>>;
+}
+
 // Publication Collector for testing
 declare module "meteor/anonyfox:publication-collector" {
   export interface CollectorOptions {

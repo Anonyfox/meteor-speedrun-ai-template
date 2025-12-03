@@ -62,6 +62,16 @@ Tests are colocated with components (`*.test.tsx`). Three-stage pipeline:
 - **Molecules own their interfaces** — no importing from `api/`
 - **Bootstrap for atoms** — no custom button/input components
 
+## SEO
+
+Production-ready SEO out of the box:
+
+- **Server-Side Rendering** — Full HTML on first response, not empty shells
+- **Dynamic Meta Tags** — Per-page `<title>` and `<meta>` via `react-helmet-async`
+- **Proper HTTP Status Codes** — Real 404/500 responses, not soft errors
+- **Sitemap** — `/sitemap.xml` with static + dynamic URLs
+- **Robots.txt** — `/robots.txt` with crawl rules
+
 ## Deployment
 
 ### MVP: One-Command VPS Deploy

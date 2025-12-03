@@ -7,6 +7,9 @@ import "/imports/ui/App";
 import { seedPrompts } from "/imports/api/prompts/server";
 import "/imports/api/purchases/server";
 
+// Backend HTTP routes (sitemap, robots.txt)
+import "./backend";
+
 Meteor.startup(async () => {
   // Seed example prompts if collection is empty
   await seedPrompts();
