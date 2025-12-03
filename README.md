@@ -8,7 +8,7 @@ Opinionated Meteor starter for building production apps fast. React 18, TypeScri
 meteor create --from https://github.com/Anonyfox/meteor-speedrun-ai-template myapp
 cd myapp
 meteor npm install
-meteor
+npm start
 ```
 
 Open [http://localhost:3000](http://localhost:3000)
@@ -38,7 +38,7 @@ docs/            # Architecture docs
 ## Scripts
 
 ```bash
-meteor              # Dev server
+npm start           # Dev server
 npm test            # Run all tests (types → lint → code)
 npm run check       # Format + lint with auto-fix
 ```
