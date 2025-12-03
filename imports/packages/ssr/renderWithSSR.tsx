@@ -176,6 +176,16 @@ const serverRender = (routes: RouteObject[], renderTarget: string): void => {
         future: SHARED_FUTURE_FLAGS,
       });
 
+      // Check for route-level status codes (e.g., 404 pages)
+      const typedContext = context as StaticHandlerContext;
+      if (typedContext.matches?.length) {
+        const lastMatch = typedContext.matches[typedContext.matches.length - 1];
+        const routeStatus = lastMatch?.route?.handle?.status;
+        if (routeStatus) {
+          sink.setStatusCode(routeStatus);
+        }
+      }
+
       // Create helmet context for SSR
       const helmetContext: { helmet?: Record<string, { toString(): string }> } =
         {};
@@ -246,4 +256,17 @@ interface FastRenderSink {
   renderIntoElementById(id: string, html: string): void;
   appendToHead(html: string): void;
   redirect(url: string): void;
+  setStatusCode(code: number): void;
+}
+
+interface RouteMatch {
+  route: {
+    handle?: {
+      status?: number;
+    };
+  };
+}
+
+interface StaticHandlerContext {
+  matches?: RouteMatch[];
 }

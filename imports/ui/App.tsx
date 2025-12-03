@@ -5,6 +5,7 @@ import { DashboardPage } from "./pages/dashboard/Index";
 import { DashboardPromptEditPage } from "./pages/dashboard/prompts/Edit";
 import { DashboardPromptsPage } from "./pages/dashboard/prompts/Index";
 import { DashboardPurchasesPage } from "./pages/dashboard/purchases/Index";
+import { NotFoundPage } from "./pages/errors/NotFound";
 import { HomePage } from "./pages/home/Index";
 import { PromptDetailPage } from "./pages/prompts/Detail";
 import { PromptsListPage } from "./pages/prompts/List";
@@ -24,6 +25,8 @@ const AppRoutes = [
   { path: "/dashboard/prompts/new", element: <DashboardPromptEditPage /> },
   { path: "/dashboard/prompts/:id", element: <DashboardPromptEditPage /> },
   { path: "/dashboard/purchases", element: <DashboardPurchasesPage /> },
+  // 404 catch-all - must be last. handle.status triggers HTTP 404 in SSR
+  { path: "*", element: <NotFoundPage />, handle: { status: 404 } },
 ];
 
 renderWithSSR(AppRoutes);

@@ -30,11 +30,14 @@ declare module "meteor/react-meteor-data/suspense" {
 // Fast Render package
 declare module "meteor/communitypackages:fast-render" {
   interface FastRenderSink {
-    request: { url: { pathname?: string } };
+    request: { url: { pathname?: string }; cookies?: Record<string, string> };
     getHeaders(): Record<string, string | string[] | undefined>;
     renderIntoElementById(id: string, html: string): void;
     appendToHead(html: string): void;
-    redirect(url: string): void;
+    appendToBody(html: string): void;
+    redirect(url: string, code?: number): void;
+    setStatusCode(code: number): void;
+    setHeader(key: string, value: string): void;
   }
 
   export const FastRender: {
