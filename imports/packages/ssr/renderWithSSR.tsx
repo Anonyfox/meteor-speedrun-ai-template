@@ -7,6 +7,7 @@ import { FastRender } from "meteor/communitypackages:fast-render";
 import { Meteor } from "meteor/meteor";
 import React, { StrictMode } from "react";
 import type { RouteObject } from "react-router-dom";
+import { ServerErrorTemplate } from "../../ui/pages/server-error/templates/ServerError";
 
 // Future flags must be consistent between server and client
 // v7_relativeSplatPath: affects route matching (both server and client)
@@ -212,7 +213,35 @@ const serverRender = (routes: RouteObject[], renderTarget: string): void => {
         }
       }
     } catch (error) {
+      // Log full error to stdout/stderr for debugging
       console.error("SSR Error:", error);
+
+      // Render friendly 500 error page (no internals exposed)
+      try {
+        const { renderToStaticMarkup } = require("react-dom/server");
+
+        sink.setStatusCode(500);
+
+        const errorHtml = renderToStaticMarkup(
+          <ServerErrorTemplate
+            code={500}
+            title="Something Went Wrong"
+            description="We're sorry, but something unexpected happened. Our team has been notified and we're working to fix it."
+            links={[
+              { label: "Go Home", href: "/" },
+              { label: "Try Again", href: sink.request.url.pathname || "/" },
+            ]}
+            brand="Speedrun"
+          />,
+        );
+
+        sink.renderIntoElementById(renderTarget, errorHtml);
+        sink.appendToHead("<title>Server Error - Speedrun</title>");
+        sink.appendToHead('<meta name="robots" content="noindex" />');
+      } catch (fallbackError) {
+        // If even the error page fails, log it but don't crash
+        console.error("SSR Error Page Fallback Failed:", fallbackError);
+      }
     }
   });
 };

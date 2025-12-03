@@ -5,8 +5,8 @@ import { DashboardPage } from "./pages/dashboard/Index";
 import { DashboardPromptEditPage } from "./pages/dashboard/prompts/Edit";
 import { DashboardPromptsPage } from "./pages/dashboard/prompts/Index";
 import { DashboardPurchasesPage } from "./pages/dashboard/purchases/Index";
-import { NotFoundPage } from "./pages/errors/NotFound";
 import { HomePage } from "./pages/home/Index";
+import { NotFoundPage } from "./pages/not-found/Index";
 import { PromptDetailPage } from "./pages/prompts/Detail";
 import { PromptsListPage } from "./pages/prompts/List";
 
