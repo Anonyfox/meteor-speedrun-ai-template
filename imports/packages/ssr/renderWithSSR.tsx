@@ -2,8 +2,9 @@
  * Custom SSR module - TypeScript port of communitypackages:react-router-ssr
  * with React Router v7 future flags for consistent behavior
  */
-import { Meteor } from "meteor/meteor";
+
 import { FastRender } from "meteor/communitypackages:fast-render";
+import { Meteor } from "meteor/meteor";
 import React, { StrictMode } from "react";
 import type { RouteObject } from "react-router-dom";
 
@@ -145,7 +146,15 @@ const serverRender = (routes: RouteObject[], renderTarget: string): void => {
     return true;
   };
 
-  const helmetTags = ["base", "meta", "link", "script", "style", "title", "noscript"];
+  const helmetTags = [
+    "base",
+    "meta",
+    "link",
+    "script",
+    "style",
+    "title",
+    "noscript",
+  ];
 
   // Register SSR handler
   FastRender.onPageLoad(async (sink: FastRenderSink) => {
@@ -168,7 +177,8 @@ const serverRender = (routes: RouteObject[], renderTarget: string): void => {
       });
 
       // Create helmet context for SSR
-      const helmetContext: { helmet?: Record<string, { toString(): string }> } = {};
+      const helmetContext: { helmet?: Record<string, { toString(): string }> } =
+        {};
 
       const AppJSX = (
         <StrictMode>
