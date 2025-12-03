@@ -91,11 +91,13 @@ Trade-off: Runs `meteor` directly on server — higher memory, slower cold start
 
 When traffic gets real, move to [Meteor Galaxy](https://www.meteor.com/cloud) — automatic scaling, monitoring, managed infrastructure, proper builds.
 
-## Author
+---
 
-[@Anonyfox](https://github.com/Anonyfox) — [Atmosphere](https://atmospherejs.com/anonyfox)
+<div align="center">
 
-## License
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-EA4AAA?style=flat-square&logo=github&logoColor=white)](https://github.com/sponsors/Anonyfox)
 
-MIT
+**[Anonyfox](https://anonyfox.com)** • MIT • _Ship fast or die configuring._
+
+</div>
 
